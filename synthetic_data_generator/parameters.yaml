@@ -1,0 +1,2 @@
+bucket_probs: [0.40, 0.30, 0.20, 0.10]
+jitter_sd: 0.25

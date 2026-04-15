@@ -1,0 +1,399 @@
+{
+  "type": "bundle",
+  "id": "bundle--35e38730-1312-4020-893b-9b4dbfd96693",
+  "spec_version": "2.1",
+  "created": "2025-12-15T20:11:52.810Z",
+  "modified": "2025-12-15T20:11:52.810Z",
+  "objects": [
+    {
+      "type": "extension-definition",
+      "id": "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4",
+      "spec_version": "2.1",
+      "created": "2022-08-02T19:34:35.143Z",
+      "modified": "2022-08-02T19:34:35.143Z",
+      "name": "Attack Flow",
+      "description": "Extends STIX 2.1 with features to create Attack Flows.",
+      "created_by_ref": "identity--fb9c968a-745b-4ade-9b25-c324172197f4",
+      "schema": "https://center-for-threat-informed-defense.github.io/attack-flow/stix/attack-flow-schema-2.0.0.json",
+      "version": "2.0.0",
+      "extension_types": [
+        "new-sdo"
+      ],
+      "external_references": [
+        {
+          "source_name": "Documentation",
+          "description": "Documentation for Attack Flow",
+          "url": "https://center-for-threat-informed-defense.github.io/attack-flow"
+        },
+        {
+          "source_name": "GitHub",
+          "description": "Source code repository for Attack Flow",
+          "url": "https://github.com/center-for-threat-informed-defense/attack-flow"
+        }
+      ]
+    },
+    {
+      "type": "identity",
+      "id": "identity--fb9c968a-745b-4ade-9b25-c324172197f4",
+      "spec_version": "2.1",
+      "created": "2022-08-02T19:34:35.143Z",
+      "modified": "2022-08-02T19:34:35.143Z",
+      "created_by_ref": "identity--fb9c968a-745b-4ade-9b25-c324172197f4",
+      "name": "MITRE Center for Threat-Informed Defense",
+      "identity_class": "organization"
+    },
+    {
+      "type": "attack-flow",
+      "id": "attack-flow--e973eb56-42cd-4cca-93c9-7cf278af7a3b",
+      "spec_version": "2.1",
+      "created": "2025-12-14T17:44:12.065Z",
+      "modified": "2025-12-15T20:11:52.810Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "created_by_ref": "identity--a3a34a15-4369-422f-833a-735b1a125519",
+      "start_refs": [
+        "attack-action--b558859a-6749-4f87-bbd8-f8a6696cdbd1",
+        "attack-action--3e341022-04d6-4a1c-8a66-4b63052f50fa",
+        "attack-action--7fc56fa7-3d52-4db5-ba2a-52f0cf9977c0"
+      ],
+      "name": "Hive Ransomware",
+      "scope": "malware",
+      "external_references": [
+        {
+          "source_name": "CISA",
+          "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-321a"
+        }
+      ]
+    },
+    {
+      "type": "identity",
+      "id": "identity--a3a34a15-4369-422f-833a-735b1a125519",
+      "spec_version": "2.1",
+      "created": "2025-12-15T20:11:52.810Z",
+      "modified": "2025-12-15T20:11:52.810Z",
+      "name": "Johnathan Reese"
+    },
+    {
+      "type": "attack-action",
+      "id": "attack-action--b558859a-6749-4f87-bbd8-f8a6696cdbd1",
+      "spec_version": "2.1",
+      "created": "2025-12-15T20:11:52.811Z",
+      "modified": "2025-12-15T20:11:52.811Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "name": "External Remote Services",
+      "technique_id": "T1133",
+      "technique_ref": "attack-pattern--10d51417-ee35-4589-b1ff-b6df1c334e8d",
+      "description": "Remote Desktop Protocol, virtual private networks, and other remote connection protocols to gain initial access.",
+      "confidence": 100,
+      "effect_refs": [
+        "attack-operator--23077898-5cd3-425d-8ae2-231bab61ebe3"
+      ]
+    },
+    {
+      "type": "attack-action",
+      "id": "attack-action--3e341022-04d6-4a1c-8a66-4b63052f50fa",
+      "spec_version": "2.1",
+      "created": "2025-12-15T20:11:52.811Z",
+      "modified": "2025-12-15T20:11:52.811Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "name": "Spearphishing Attachment",
+      "tactic_id": "TA0001",
+      "tactic_ref": "x-mitre-tactic--ffd5bcee-6e16-4dd2-8eca-7b3beedf33ca",
+      "technique_id": "T1566.001",
+      "technique_ref": "attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597",
+      "description": "Gain initial access by distributing emails with malicious attachments.",
+      "confidence": 100,
+      "effect_refs": [
+        "attack-operator--23077898-5cd3-425d-8ae2-231bab61ebe3"
+      ]
+    },
+    {
+      "type": "attack-action",
+      "id": "attack-action--7fc56fa7-3d52-4db5-ba2a-52f0cf9977c0",
+      "spec_version": "2.1",
+      "created": "2025-12-15T20:11:52.811Z",
+      "modified": "2025-12-15T20:11:52.811Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "name": "Exploit Public-Facing Application",
+      "tactic_id": "TA0001",
+      "tactic_ref": "x-mitre-tactic--ffd5bcee-6e16-4dd2-8eca-7b3beedf33ca",
+      "technique_id": "T1190",
+      "technique_ref": "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c",
+      "description": "Exploit vulnerabilities against Microsoft Exchange servers.",
+      "confidence": 100,
+      "effect_refs": [
+        "attack-operator--23077898-5cd3-425d-8ae2-231bab61ebe3"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "id": "vulnerability--5f21fe9c-4d6a-4be7-8a58-10047ea7b519",
+      "spec_version": "2.1",
+      "created": "2025-12-15T20:11:52.811Z",
+      "modified": "2025-12-15T20:11:52.811Z",
+      "name": "CVE-2021-31207"
+    },
+    {
+      "type": "vulnerability",
+      "id": "vulnerability--c6c90fa4-3901-481d-a100-5707075f1aa1",
+      "spec_version": "2.1",
+      "created": "2025-12-15T20:11:52.811Z",
+      "modified": "2025-12-15T20:11:52.811Z",
+      "name": "CVE-2021-34473"
+    },
+    {
+      "type": "vulnerability",
+      "id": "vulnerability--b53d7661-e4d0-487f-88ca-de9f5248dfe8",
+      "spec_version": "2.1",
+      "created": "2025-12-15T20:11:52.811Z",
+      "modified": "2025-12-15T20:11:52.811Z",
+      "name": "CVE-2021-34523"
+    },
+    {
+      "type": "attack-operator",
+      "id": "attack-operator--23077898-5cd3-425d-8ae2-231bab61ebe3",
+      "spec_version": "2.1",
+      "created": "2025-12-15T20:11:52.811Z",
+      "modified": "2025-12-15T20:11:52.811Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "operator": "OR",
+      "effect_refs": [
+        "attack-action--f683daac-c7c4-414d-a310-c8e81fbc10b7",
+        "attack-action--38109940-25e1-47e8-a5df-7784fe690374",
+        "attack-action--8fb3ab67-a138-4170-b9b5-43138e4fe9e1"
+      ]
+    },
+    {
+      "type": "attack-action",
+      "id": "attack-action--f683daac-c7c4-414d-a310-c8e81fbc10b7",
+      "spec_version": "2.1",
+      "created": "2025-12-15T20:11:52.811Z",
+      "modified": "2025-12-15T20:11:52.811Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "name": "Impair Defenses",
+      "tactic_id": "TA0005",
+      "tactic_ref": "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a",
+      "technique_id": "T1562",
+      "technique_ref": "attack-pattern--3d333250-30e4-4a82-9edc-756c68afc529",
+      "description": "Identify processes related to backups, antivirus, and file copying and terminates them.",
+      "confidence": 100,
+      "effect_refs": [
+        "attack-operator--57ccb008-38a7-4417-af53-650d225b28d5"
+      ]
+    },
+    {
+      "type": "attack-action",
+      "id": "attack-action--38109940-25e1-47e8-a5df-7784fe690374",
+      "spec_version": "2.1",
+      "created": "2025-12-15T20:11:52.811Z",
+      "modified": "2025-12-15T20:11:52.811Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "name": "Command and Scripting Interpreter",
+      "tactic_id": "TA0002",
+      "tactic_ref": "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5",
+      "technique_id": "T1059",
+      "technique_ref": "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830",
+      "description": "Use vssadmin via command line or PowerShell to stop shadow copy services and remove them all.",
+      "confidence": 100,
+      "effect_refs": [
+        "attack-action--aefa5344-9492-403d-b3b7-ec8eddc280ac"
+      ]
+    },
+    {
+      "type": "attack-action",
+      "id": "attack-action--aefa5344-9492-403d-b3b7-ec8eddc280ac",
+      "spec_version": "2.1",
+      "created": "2025-12-15T20:11:52.811Z",
+      "modified": "2025-12-15T20:11:52.811Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "name": "Inhibit System Recovery",
+      "tactic_id": "TA0040",
+      "tactic_ref": "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8",
+      "technique_id": "T1490",
+      "technique_ref": "attack-pattern--f5d8eed6-48a9-4cdf-a3d7-d1ffa99c3d2a",
+      "description": "Terminate shadow copy services and delete all shadow copies.",
+      "confidence": 100,
+      "effect_refs": [
+        "attack-operator--57ccb008-38a7-4417-af53-650d225b28d5"
+      ]
+    },
+    {
+      "type": "attack-action",
+      "id": "attack-action--8fb3ab67-a138-4170-b9b5-43138e4fe9e1",
+      "spec_version": "2.1",
+      "created": "2025-12-15T20:11:52.811Z",
+      "modified": "2025-12-15T20:11:52.811Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "name": "Indicator Removal",
+      "tactic_id": "TA0005",
+      "tactic_ref": "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a",
+      "technique_id": "T1070",
+      "technique_ref": "attack-pattern--799ace7f-e227-4411-baa0-8868704f2a69",
+      "description": "Delete windows event logs.",
+      "confidence": 100,
+      "effect_refs": [
+        "attack-operator--57ccb008-38a7-4417-af53-650d225b28d5"
+      ]
+    },
+    {
+      "type": "attack-operator",
+      "id": "attack-operator--57ccb008-38a7-4417-af53-650d225b28d5",
+      "spec_version": "2.1",
+      "created": "2025-12-15T20:11:52.811Z",
+      "modified": "2025-12-15T20:11:52.811Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "operator": "AND",
+      "effect_refs": [
+        "attack-action--ce4af046-5c12-425d-b1db-a11d8d192d3b",
+        "attack-action--2c2c9bd7-501e-4ca2-85e9-b770e54fe21e"
+      ]
+    },
+    {
+      "type": "attack-action",
+      "id": "attack-action--ce4af046-5c12-425d-b1db-a11d8d192d3b",
+      "spec_version": "2.1",
+      "created": "2025-12-15T20:11:52.811Z",
+      "modified": "2025-12-15T20:11:52.811Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "name": "Modify Registry",
+      "tactic_id": "TA0005",
+      "tactic_ref": "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a",
+      "technique_id": "T1112",
+      "technique_ref": "attack-pattern--57340c81-c025-4189-8fa0-fc7ede51bae4",
+      "description": "Removes virus definitions and disables all portions of Windows Defender in the system registry.",
+      "confidence": 100,
+      "effect_refs": [
+        "attack-operator--a583b718-907b-4597-89a5-70b126e6888b"
+      ]
+    },
+    {
+      "type": "attack-action",
+      "id": "attack-action--2c2c9bd7-501e-4ca2-85e9-b770e54fe21e",
+      "spec_version": "2.1",
+      "created": "2025-12-15T20:11:52.811Z",
+      "modified": "2025-12-15T20:11:52.811Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "name": "Transfer Data to Cloud Account",
+      "tactic_id": "TA0010",
+      "tactic_ref": "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462",
+      "technique_id": "T1537",
+      "technique_ref": "attack-pattern--d4bdbdea-eaec-4071-b4f9-5105e12ea4b6",
+      "description": "Exfiltrate data using a combination of Rclone and Mega.nz.",
+      "confidence": 100,
+      "effect_refs": [
+        "attack-operator--a583b718-907b-4597-89a5-70b126e6888b"
+      ]
+    },
+    {
+      "type": "attack-action",
+      "id": "attack-action--79504d1b-2d51-4d54-b4c3-25947c3bfcdb",
+      "spec_version": "2.1",
+      "created": "2025-12-15T20:11:52.811Z",
+      "modified": "2025-12-15T20:11:52.811Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "name": "Data Encrypted for Impact",
+      "tactic_id": "TA0040",
+      "tactic_ref": "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8",
+      "technique_id": "T1486",
+      "technique_ref": "attack-pattern--b80d107d-fa0d-4b60-9684-b0433e8bdba0",
+      "confidence": 100
+    },
+    {
+      "type": "attack-operator",
+      "id": "attack-operator--a583b718-907b-4597-89a5-70b126e6888b",
+      "spec_version": "2.1",
+      "created": "2025-12-15T20:11:52.811Z",
+      "modified": "2025-12-15T20:11:52.811Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "operator": "OR",
+      "effect_refs": [
+        "attack-action--79504d1b-2d51-4d54-b4c3-25947c3bfcdb"
+      ]
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--2ec19c81-bb38-4ecd-b55b-0976967e7e43",
+      "spec_version": "2.1",
+      "created": "2025-12-15T20:11:52.811Z",
+      "modified": "2025-12-15T20:11:52.811Z",
+      "relationship_type": "related-to",
+      "source_ref": "vulnerability--5f21fe9c-4d6a-4be7-8a58-10047ea7b519",
+      "target_ref": "attack-action--7fc56fa7-3d52-4db5-ba2a-52f0cf9977c0"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--349e9ae9-24eb-45e0-940f-3e26eea544e8",
+      "spec_version": "2.1",
+      "created": "2025-12-15T20:11:52.811Z",
+      "modified": "2025-12-15T20:11:52.811Z",
+      "relationship_type": "related-to",
+      "source_ref": "vulnerability--c6c90fa4-3901-481d-a100-5707075f1aa1",
+      "target_ref": "attack-action--7fc56fa7-3d52-4db5-ba2a-52f0cf9977c0"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--be8a3d4b-807c-4584-a7e4-6b55e23296dc",
+      "spec_version": "2.1",
+      "created": "2025-12-15T20:11:52.811Z",
+      "modified": "2025-12-15T20:11:52.811Z",
+      "relationship_type": "related-to",
+      "source_ref": "vulnerability--b53d7661-e4d0-487f-88ca-de9f5248dfe8",
+      "target_ref": "attack-action--7fc56fa7-3d52-4db5-ba2a-52f0cf9977c0"
+    }
+  ]
+}

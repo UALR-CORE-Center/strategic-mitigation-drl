@@ -1,0 +1,440 @@
+{
+  "type": "bundle",
+  "id": "bundle--7ee16534-b394-4fd4-9ac3-71d5821714a8",
+  "spec_version": "2.1",
+  "created": "2025-12-17T19:26:34.229Z",
+  "modified": "2025-12-17T19:26:34.229Z",
+  "objects": [
+    {
+      "type": "extension-definition",
+      "id": "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4",
+      "spec_version": "2.1",
+      "created": "2022-08-02T19:34:35.143Z",
+      "modified": "2022-08-02T19:34:35.143Z",
+      "name": "Attack Flow",
+      "description": "Extends STIX 2.1 with features to create Attack Flows.",
+      "created_by_ref": "identity--fb9c968a-745b-4ade-9b25-c324172197f4",
+      "schema": "https://center-for-threat-informed-defense.github.io/attack-flow/stix/attack-flow-schema-2.0.0.json",
+      "version": "2.0.0",
+      "extension_types": [
+        "new-sdo"
+      ],
+      "external_references": [
+        {
+          "source_name": "Documentation",
+          "description": "Documentation for Attack Flow",
+          "url": "https://center-for-threat-informed-defense.github.io/attack-flow"
+        },
+        {
+          "source_name": "GitHub",
+          "description": "Source code repository for Attack Flow",
+          "url": "https://github.com/center-for-threat-informed-defense/attack-flow"
+        }
+      ]
+    },
+    {
+      "type": "identity",
+      "id": "identity--fb9c968a-745b-4ade-9b25-c324172197f4",
+      "spec_version": "2.1",
+      "created": "2022-08-02T19:34:35.143Z",
+      "modified": "2022-08-02T19:34:35.143Z",
+      "created_by_ref": "identity--fb9c968a-745b-4ade-9b25-c324172197f4",
+      "name": "MITRE Center for Threat-Informed Defense",
+      "identity_class": "organization"
+    },
+    {
+      "type": "attack-flow",
+      "id": "attack-flow--3c73c7ac-a6a8-4cfc-bcb0-46d11b46ce2c",
+      "spec_version": "2.1",
+      "created": "2025-12-17T17:54:12.556Z",
+      "modified": "2025-12-17T19:26:34.230Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "created_by_ref": "identity--fa409438-b70d-4a3f-8120-b437fa24f208",
+      "start_refs": [
+        "attack-action--cb055b18-d36e-4bef-ba6a-a18e1f96f738"
+      ],
+      "name": "Vice Society",
+      "scope": "threat-actor",
+      "external_references": [
+        {
+          "source_name": "Cisa",
+          "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-249a-0"
+        }
+      ]
+    },
+    {
+      "type": "identity",
+      "id": "identity--fa409438-b70d-4a3f-8120-b437fa24f208",
+      "spec_version": "2.1",
+      "created": "2025-12-17T19:26:34.229Z",
+      "modified": "2025-12-17T19:26:34.229Z",
+      "name": "Johnathan Reese"
+    },
+    {
+      "type": "attack-action",
+      "id": "attack-action--cb055b18-d36e-4bef-ba6a-a18e1f96f738",
+      "spec_version": "2.1",
+      "created": "2025-12-17T19:26:34.230Z",
+      "modified": "2025-12-17T19:26:34.230Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "name": "Exploit Public-Facing Application",
+      "tactic_id": "TA0001",
+      "tactic_ref": "x-mitre-tactic--ffd5bcee-6e16-4dd2-8eca-7b3beedf33ca",
+      "technique_id": "T1190",
+      "technique_ref": "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c",
+      "description": "Gain initial access through exploiting internet-facing applications.",
+      "confidence": 100,
+      "effect_refs": [
+        "attack-action--5d0d8dbf-1568-4f0c-87a0-324eb551edf1",
+        "attack-action--61791225-7454-468b-bd43-4a0d95dbb5f7"
+      ]
+    },
+    {
+      "type": "attack-action",
+      "id": "attack-action--5d0d8dbf-1568-4f0c-87a0-324eb551edf1",
+      "spec_version": "2.1",
+      "created": "2025-12-17T19:26:34.230Z",
+      "modified": "2025-12-17T19:26:34.230Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "name": "Windows Management Instrumentation",
+      "tactic_id": "TA0002",
+      "tactic_ref": "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5",
+      "technique_id": "T1047",
+      "technique_ref": "attack-pattern--01a5a209-b94c-450b-b7f9-946497d91055",
+      "description": "Have used living off the land techniques targeting the WMI service.",
+      "confidence": 100,
+      "effect_refs": [
+        "attack-operator--78a89730-1ca3-4fd2-aca2-301f07e209c8"
+      ]
+    },
+    {
+      "type": "attack-action",
+      "id": "attack-action--61791225-7454-468b-bd43-4a0d95dbb5f7",
+      "spec_version": "2.1",
+      "created": "2025-12-17T19:26:34.230Z",
+      "modified": "2025-12-17T19:26:34.230Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "name": "Taint Shared Content",
+      "tactic_id": "TA0008",
+      "tactic_ref": "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e",
+      "technique_id": "T1080",
+      "technique_ref": "attack-pattern--246fd3c7-f5e3-466d-8787-4c13d9e3b61c",
+      "confidence": 100,
+      "effect_refs": [
+        "attack-operator--78a89730-1ca3-4fd2-aca2-301f07e209c8"
+      ]
+    },
+    {
+      "type": "attack-operator",
+      "id": "attack-operator--78a89730-1ca3-4fd2-aca2-301f07e209c8",
+      "spec_version": "2.1",
+      "created": "2025-12-17T19:26:34.231Z",
+      "modified": "2025-12-17T19:26:34.231Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "operator": "AND",
+      "effect_refs": [
+        "attack-action--68ce22e1-ad2f-4f67-8f4b-52e8440b07d1"
+      ]
+    },
+    {
+      "type": "attack-action",
+      "id": "attack-action--68ce22e1-ad2f-4f67-8f4b-52e8440b07d1",
+      "spec_version": "2.1",
+      "created": "2025-12-17T19:26:34.231Z",
+      "modified": "2025-12-17T19:26:34.231Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "name": "Exploitation for Privilege Escalation",
+      "tactic_id": "TA0004",
+      "tactic_ref": "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd",
+      "technique_id": "T1068",
+      "technique_ref": "attack-pattern--b21c3b2d-02e6-45b1-980b-e69051040839",
+      "description": "Exploit the PrintNightmare vulnerabilitiy to escalate privileges.",
+      "confidence": 100,
+      "effect_refs": [
+        "attack-action--f421c580-5058-4acf-9c28-795b37dbc55b",
+        "attack-action--a6cd2191-c204-4dd9-b188-b226f76cc750",
+        "attack-action--299ce95c-ada5-4a49-922d-baee366edc3b"
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "id": "vulnerability--9e9dee85-6345-4bf5-8c90-d036c86b125a",
+      "spec_version": "2.1",
+      "created": "2025-12-17T19:26:34.231Z",
+      "modified": "2025-12-17T19:26:34.231Z",
+      "name": "CVE-2021-1675"
+    },
+    {
+      "type": "vulnerability",
+      "id": "vulnerability--370eca06-c38c-456b-9b65-dfad3f955c1f",
+      "spec_version": "2.1",
+      "created": "2025-12-17T19:26:34.231Z",
+      "modified": "2025-12-17T19:26:34.231Z",
+      "name": "CVE-2021-34527"
+    },
+    {
+      "type": "attack-action",
+      "id": "attack-action--299ce95c-ada5-4a49-922d-baee366edc3b",
+      "spec_version": "2.1",
+      "created": "2025-12-17T19:26:34.231Z",
+      "modified": "2025-12-17T19:26:34.231Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "name": "Scheduled Task/Job",
+      "tactic_id": "TA0003",
+      "tactic_ref": "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92",
+      "technique_id": "T1053",
+      "technique_ref": "attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9",
+      "confidence": 100,
+      "effect_refs": [
+        "attack-operator--b503cc34-7e96-4670-b049-424bc98248d1"
+      ]
+    },
+    {
+      "type": "attack-action",
+      "id": "attack-action--f421c580-5058-4acf-9c28-795b37dbc55b",
+      "spec_version": "2.1",
+      "created": "2025-12-17T19:26:34.231Z",
+      "modified": "2025-12-17T19:26:34.231Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "name": "Registry Run Keys / Startup Folder",
+      "tactic_id": "TA0003",
+      "tactic_ref": "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92",
+      "technique_id": "T1547.001",
+      "technique_ref": "attack-pattern--9efb1ea7-c37b-4595-9640-b7680cd84279",
+      "description": "Create undocumented autostart registry keys for persistence.",
+      "confidence": 100,
+      "effect_refs": [
+        "attack-operator--b503cc34-7e96-4670-b049-424bc98248d1"
+      ]
+    },
+    {
+      "type": "attack-action",
+      "id": "attack-action--a6cd2191-c204-4dd9-b188-b226f76cc750",
+      "spec_version": "2.1",
+      "created": "2025-12-17T19:26:34.231Z",
+      "modified": "2025-12-17T19:26:34.231Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "name": "Authentication Package",
+      "tactic_id": "TA0003",
+      "tactic_ref": "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92",
+      "technique_id": "T1547.002",
+      "technique_ref": "attack-pattern--b8cfed42-6a8a-4989-ad72-541af74475ec",
+      "description": "Point legitimate to their custom legitimate services to their custom DLLs.",
+      "confidence": 100,
+      "effect_refs": [
+        "attack-operator--b503cc34-7e96-4670-b049-424bc98248d1"
+      ]
+    },
+    {
+      "type": "attack-operator",
+      "id": "attack-operator--b503cc34-7e96-4670-b049-424bc98248d1",
+      "spec_version": "2.1",
+      "created": "2025-12-17T19:26:34.231Z",
+      "modified": "2025-12-17T19:26:34.231Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "operator": "AND",
+      "effect_refs": [
+        "attack-action--d82fa614-f332-4331-bdee-24b7f9443306",
+        "attack-action--997dba6e-a6e6-469b-83fd-fd5688db3551",
+        "attack-action--b05a8c73-5fd1-4cd9-823d-a7f14f96a32f"
+      ]
+    },
+    {
+      "type": "attack-action",
+      "id": "attack-action--997dba6e-a6e6-469b-83fd-fd5688db3551",
+      "spec_version": "2.1",
+      "created": "2025-12-17T19:26:34.231Z",
+      "modified": "2025-12-17T19:26:34.231Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "name": "Masquerading",
+      "tactic_id": "TA0005",
+      "tactic_ref": "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a",
+      "technique_id": "T1036",
+      "technique_ref": "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0",
+      "description": "Evade detection by masquerading their malware as legitimate files.",
+      "confidence": 100,
+      "effect_refs": [
+        "attack-operator--34c27b25-a299-4ee7-8bff-bcf06bb7a75a"
+      ]
+    },
+    {
+      "type": "attack-action",
+      "id": "attack-action--d82fa614-f332-4331-bdee-24b7f9443306",
+      "spec_version": "2.1",
+      "created": "2025-12-17T19:26:34.231Z",
+      "modified": "2025-12-17T19:26:34.231Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "name": "Process Injection",
+      "tactic_id": "TA0005",
+      "tactic_ref": "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a",
+      "technique_id": "T1055",
+      "technique_ref": "attack-pattern--43e7dc91-05b2-474c-b9ac-2ed4fe101f4d",
+      "confidence": 100,
+      "effect_refs": [
+        "attack-operator--34c27b25-a299-4ee7-8bff-bcf06bb7a75a"
+      ]
+    },
+    {
+      "type": "attack-action",
+      "id": "attack-action--b05a8c73-5fd1-4cd9-823d-a7f14f96a32f",
+      "spec_version": "2.1",
+      "created": "2025-12-17T19:26:34.231Z",
+      "modified": "2025-12-17T19:26:34.231Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "name": "Virtualization/Sandbox Evasion",
+      "tactic_id": "TA0005",
+      "tactic_ref": "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a",
+      "technique_id": "T1497",
+      "technique_ref": "attack-pattern--82caa33e-d11a-433a-94ea-9b5a5fbef81d",
+      "confidence": 100,
+      "effect_refs": [
+        "attack-operator--34c27b25-a299-4ee7-8bff-bcf06bb7a75a"
+      ]
+    },
+    {
+      "type": "attack-action",
+      "id": "attack-action--90617092-d601-4d0c-94fb-26a59f1fb0be",
+      "spec_version": "2.1",
+      "created": "2025-12-17T19:26:34.231Z",
+      "modified": "2025-12-17T19:26:34.231Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "name": "Data Encrypted for Impact",
+      "tactic_id": "TA0040",
+      "tactic_ref": "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8",
+      "technique_id": "T1486",
+      "technique_ref": "attack-pattern--b80d107d-fa0d-4b60-9684-b0433e8bdba0",
+      "confidence": 100,
+      "effect_refs": [
+        "attack-operator--e6148609-27de-4b2a-807d-946d432b69e0"
+      ]
+    },
+    {
+      "type": "attack-action",
+      "id": "attack-action--0b991eb2-d4c7-4385-956f-df4a4437216c",
+      "spec_version": "2.1",
+      "created": "2025-12-17T19:26:34.231Z",
+      "modified": "2025-12-17T19:26:34.231Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "name": "Account Access Removal",
+      "tactic_id": "TA0040",
+      "tactic_ref": "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8",
+      "technique_id": "T1531",
+      "technique_ref": "attack-pattern--b24e2a20-3b3d-4bf0-823b-1ed765398fb0",
+      "description": "Run a script to chance victim's account passwords.",
+      "confidence": 100,
+      "effect_refs": [
+        "attack-operator--e6148609-27de-4b2a-807d-946d432b69e0"
+      ]
+    },
+    {
+      "type": "attack-operator",
+      "id": "attack-operator--e6148609-27de-4b2a-807d-946d432b69e0",
+      "spec_version": "2.1",
+      "created": "2025-12-17T19:26:34.231Z",
+      "modified": "2025-12-17T19:26:34.231Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "operator": "AND"
+    },
+    {
+      "type": "attack-operator",
+      "id": "attack-operator--34c27b25-a299-4ee7-8bff-bcf06bb7a75a",
+      "spec_version": "2.1",
+      "created": "2025-12-17T19:26:34.231Z",
+      "modified": "2025-12-17T19:26:34.231Z",
+      "extensions": {
+        "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "operator": "AND",
+      "effect_refs": [
+        "attack-action--90617092-d601-4d0c-94fb-26a59f1fb0be",
+        "attack-action--0b991eb2-d4c7-4385-956f-df4a4437216c"
+      ]
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--fcaf01e8-c53e-491b-8932-64720303019b",
+      "spec_version": "2.1",
+      "created": "2025-12-17T19:26:34.231Z",
+      "modified": "2025-12-17T19:26:34.231Z",
+      "relationship_type": "related-to",
+      "source_ref": "vulnerability--9e9dee85-6345-4bf5-8c90-d036c86b125a",
+      "target_ref": "attack-action--68ce22e1-ad2f-4f67-8f4b-52e8440b07d1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--96346f6d-ba12-448a-a367-b6fe42ee5140",
+      "spec_version": "2.1",
+      "created": "2025-12-17T19:26:34.231Z",
+      "modified": "2025-12-17T19:26:34.231Z",
+      "relationship_type": "related-to",
+      "source_ref": "vulnerability--370eca06-c38c-456b-9b65-dfad3f955c1f",
+      "target_ref": "attack-action--68ce22e1-ad2f-4f67-8f4b-52e8440b07d1"
+    }
+  ]
+}
