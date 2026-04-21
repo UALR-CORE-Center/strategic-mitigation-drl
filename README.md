@@ -6,9 +6,7 @@ This repository contains the research artifacts for the paper:
 
 The artifacts provided here are intended to support evaluation of the paper’s scientific contributions, including the environment formulation, adversary modeling, learning approach, and empirical results.
 
-
 ## Overview
-
 This repository provides a research reference implementation of the methods described in the paper. It is designed to support inspection, replay of representative results, and optional experimentation. The repository does not contain production deployment code or proprietary system components.
 
 ## Contents
@@ -50,10 +48,26 @@ To support practical review, this repository includes:
 
 These artifacts allow reviewers to replay representative experiments and validate results without retraining. Training scripts and configurations are included for completeness and optional experimentation.
 
-### Reviewer Demo (Recommended)
+### Reviewer Demo Quick Start
+Reviewer quick start
 
-The reviewer demo replays representative results using pretrained models and cached inputs.
-It does not regenerate synthetic data or retrain models.
+1. Install dependencies:
+   ```
+   pip install -r requirements.txt
+   ```
 
-```bash
-python run_reviewer_demo.py
+2. Run the end-to-end reviewer demo:
+   ```
+   python run_reviewer_demo.py
+   ```
+
+This generates:
+- synthetic organization samples
+- CSF-to-mitigation translation outputs
+- demo VOMM model
+- short DQN smoke-training artifact
+- reconstructed attack paths
+- optimized mitigation plan
+- paper figures
+
+Outputs are written under results/.

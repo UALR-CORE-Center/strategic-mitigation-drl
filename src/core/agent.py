@@ -17,7 +17,7 @@ from keras.src.optimizers import Adam
 from keras.losses import Huber
 from scipy.optimize import milp, LinearConstraint, Bounds
 
-from core.utils import COST_COMPLEXITY_TO_PERCENT
+from src.core.utils import COST_COMPLEXITY_TO_PERCENT
 
 
 class Agent:

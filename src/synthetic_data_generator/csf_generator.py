@@ -1,3 +1,4 @@
+# src/synthetic_data_generator/csf_generator.py
 from __future__ import annotations
 
 import json

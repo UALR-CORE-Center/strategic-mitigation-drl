@@ -11,7 +11,7 @@ import numpy as np
 import gymnasium as gym
 from gymnasium import spaces
 
-from core.threat_actor_simulator import ThreatActorSimulator
+from src.core.threat_actor_simulator import ThreatActorSimulator
 
 
 def _get_id(obj: Any, field: str) -> Any:

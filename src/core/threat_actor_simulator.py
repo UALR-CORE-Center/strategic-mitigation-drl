@@ -46,9 +46,9 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 
 import numpy as np
-from adversary.vomm import VariableOrderMarkov
+from src.adversary.vomm import VariableOrderMarkov
 
-from core.utils import (
+from src.core.utils import (
     SCALE_OPTIONS_TO_LIKELIHOOD,
     COST_COMPLEXITY_TO_PERCENT,
     ADVERSARY_RESOURCE_SPREAD,
