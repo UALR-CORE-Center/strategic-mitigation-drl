@@ -1,4 +1,26 @@
+from __future__ import annotations
 from enum import Enum
+
+import random
+import numpy as np
+
+class ScaleOptions(Enum):
+    VERY_LOW = 0, 'Very Low'
+    LOW = 1, 'Low'
+    MEDIUM = 2, 'Medium'
+    HIGH = 3, 'High'
+    VERY_HIGH = 4, 'Very High'
+
+
+class ThreatActorSophistication(Enum):
+    MINIMAL = 1, 'minimal'
+    INTERMEDIATE = 2, 'intermediate'
+    ADVANCED = 3, 'advanced'
+    EXPERT = 4, 'expert'
+    INNOVATOR = 5, 'innovator'
+    STRATEGIC = 6, 'strategic'
+    UNKNOWN = 7, 'unknown'
+
 
 class TacticEnum(Enum):
     ATTACK_INIT = 0, 'Attack Init'
@@ -165,3 +187,13 @@ SOPHISTICATION_MULTIPLIER = {
     6: 2.0,   # Strategic
     7: 1.0,   # Unknown
 }
+
+def set_seed(seed: int) -> None:
+    random.seed(seed)
+    np.random.seed(seed)
+
+    try:
+        import tensorflow as tf
+        tf.random.set_seed(seed)
+    except Exception:
+        pass

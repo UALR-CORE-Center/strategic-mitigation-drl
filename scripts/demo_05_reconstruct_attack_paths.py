@@ -13,7 +13,7 @@ def run(
     """
     Demo: reconstruct attack paths using pretrained VOMM and pretrained DQN.
     """
-    from src.analysis.attack_path_reconstruction import reconstruct_attack_paths
+    from src.core.reconstruction import reconstruct_attack_paths
 
     if org_input_path is None:
         org_input_path = REPO_ROOT / "results" / "translated_mitigation_maturity_demo.json"
@@ -21,7 +21,7 @@ def run(
         org_input_path = Path(org_input_path)
 
     if vomm_model_path is None:
-        vomm_model_path = REPO_ROOT / "pretrained" / "demo_vomm.pkl"
+        vomm_model_path = REPO_ROOT / "pretrained" / "demo_vomm.json.gz"
     else:
         vomm_model_path = Path(vomm_model_path)
 

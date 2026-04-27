@@ -1,0 +1,26 @@
+{
+  "budget": 100.0,
+  "total_cost": 0.0,
+  "total_value": 0.0,
+  "budget_remaining": 100.0,
+  "candidate_count": 6,
+  "selected_candidate_count": 0,
+  "selected_specific_mitigations": [],
+  "values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "costs": [
+    14.149442873582911,
+    15.596546811916081,
+    14.149442873582911,
+    15.596546811916081,
+    14.149442873582911,
+    14.149442873582911
+  ],
+  "cost_granularity": 10
+}

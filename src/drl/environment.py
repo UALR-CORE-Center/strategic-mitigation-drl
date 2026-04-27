@@ -2,16 +2,17 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple, Union
+from typing import Any, Dict, Iterable, List, Optional
 import copy
-import json
 import random
 
 import numpy as np
 import gymnasium as gym
 from gymnasium import spaces
 
-from src.core.threat_actor_simulator import ThreatActorSimulator
+from src.adversary.adversary_simulator.adversary_simulator_factory import build_adversary_simulator
+from src.adversary.adversary_simulator.adversary_simulator_base import SimulatorMode
+from .beam_step_simulator import BeamStepSimulator
 
 
 def _get_id(obj: Any, field: str) -> Any:
@@ -50,105 +51,62 @@ class Environment(gym.Env):
     metadata = {"render_modes": []}
 
     def __init__(
-        self,
-        num_adversary: int,
-        adversary_budget: int,
-        simple_reward_shaping: bool,
-        mitigations_cache: Optional[Sequence[Any]] = None,
-        adversary_cache: Optional[Sequence[Any]] = None,
-        technique_cache: Optional[Sequence[Any]] = None,
-        technique_mitigation_map: Optional[Sequence[Dict[str, str]]] = None,
-        org_data_path: Union[str, Path] = "data/org_profiles/org_data.json",
+            self,
+            *,
+            world,
+            vomm,
+            num_adversary: int,
+            adversary_budget: float,
+            simple_reward_shaping: bool,
     ):
         super().__init__()
 
+        self.world = world
+        self.vomm = vomm
         self.num_adversary = int(num_adversary)
         self.adversary_budget = adversary_budget
         self.simple_reward_shaping = bool(simple_reward_shaping)
 
-        if mitigations_cache is None:
-            raise ValueError(
-                "mitigations_cache is required for open science (load from data/snapshot/mitigations.json)."
-            )
-        if technique_cache is None:
-            raise ValueError(
-                "technique_cache is required for open science (load from data/snapshot/techniques.json)."
-            )
-        if technique_mitigation_map is None:
-            raise ValueError(
-                "technique_mitigation_map is required for open science (load from data/snapshot/technique_mitigation_map.json)."
-            )
-        if adversary_cache is None:
-            raise ValueError(
-                "adversary_cache is required for open science (load from data/snapshot/adversaries.json)."
-            )
+        self.mitigation_ids = list(world.mitigation_ids)
+        self.technique_ids = list(world.technique_ids)
 
-        self.mitigations_cache = _as_list(mitigations_cache)
-        self.technique_cache = _as_list(technique_cache)
-        self.adversary_cache = _as_list(adversary_cache)
+        self.mitigation_count = len(self.mitigation_ids)
+        self.technique_count = len(self.technique_ids)
 
-        self.mitigation_count = _count(self.mitigations_cache)
-        self.technique_count = _count(self.technique_cache)
-
-        self.paths = EnvPaths(org_data_path=Path(org_data_path))
-
-        # Load org maturity profiles (list of {"maturity": {mitigation_id: float}})
-        if not self.paths.org_data_path.exists():
-            raise FileNotFoundError(f"Org maturity file not found: {self.paths.org_data_path}")
-        with self.paths.org_data_path.open("r", encoding="utf-8") as f:
-            self.org_data = json.load(f)
-
-        # Build fast lookup: mitigation_index -> set(technique_id)
-        # (and mitigation_id -> index)
-        self.mitigation_ids: List[str] = [_get_id(m, "mitigation_id") for m in self.mitigations_cache]
-        self.technique_ids: List[str] = [_get_id(t, "technique_id") for t in self.technique_cache]
-
-        self.mit_id_to_index: Dict[str, int] = {mid: i for i, mid in enumerate(self.mitigation_ids)}
-        self.mit_index_to_techniques: List[set] = [set() for _ in range(self.mitigation_count)]
-
-        for edge in technique_mitigation_map:
-            tid = edge["technique_id"]
-            mid = edge["mitigation_id"]
-            mit_idx = self.mit_id_to_index.get(mid)
-            if mit_idx is None:
-                continue
-            # only keep techniques that exist in this environment's technique set
-            # (important if snapshots include more techniques than you're using in a run)
-            if tid in set(self.technique_ids):
-                self.mit_index_to_techniques[mit_idx].add(tid)
-
-        # Observation and action spaces
-        # Defender maturity: vector of floats in [0,1] length mitigation_count
-        # Adversary profiles: tuple of arrays/lists (one per adversary) each aligned to technique_count
-        #   (we keep it flexible; gym space just constrains shape/values)
         self.observation_space = spaces.Tuple(
             (
                 spaces.Box(0.0, 1.0, shape=(self.mitigation_count,), dtype=np.float32),
-                spaces.Tuple(
-                    tuple(spaces.MultiBinary(self.technique_count) for _ in range(self.num_adversary))
-                ),
+                spaces.MultiBinary(self.technique_count),
             )
         )
+
         self.obs_n = spaces.utils.flatdim(self.observation_space)
 
         self.action_space = spaces.MultiBinary(self.mitigation_count)
         self.action_n = spaces.utils.flatdim(self.action_space)
 
-        # mutable episode state
-        self.adversaries: List[Any] = []
-        self.number_steps: int = 0
-        self.mitigation_maturity: Tuple[float, ...] = tuple([0.5] * self.mitigation_count)
+        self.adversaries = []
+        self.number_steps = 0
+        self.mitigation_maturity = tuple([0.5] * self.mitigation_count)
+        self.beam_step_simulator = BeamStepSimulator(self)
 
     # -------------------------
     # Observation helpers
     # -------------------------
     def _get_obs(self):
-        techniques = tuple(
-            np.asarray(getattr(adv, "verified_techniques_array"), dtype=np.int8)
-            for adv in self.adversaries
-        )
+        if not self.adversaries:
+            collapsed = np.zeros(self.technique_count, dtype=np.int8)
+        else:
+            collapsed = np.max(
+                np.asarray(
+                    [adv.verified_techniques_array for adv in self.adversaries],
+                    dtype=np.int8,
+                ),
+                axis=0,
+            )
+
         maturity = np.asarray(self.mitigation_maturity, dtype=np.float32)
-        return (maturity, techniques)
+        return maturity, collapsed
 
     # -------------------------
     # Snapshot state helpers
@@ -248,33 +206,19 @@ class Environment(gym.Env):
     # -------------------------
     # Gym API
     # -------------------------
-    def reset(self, seed: int = None, adversaries: Optional[list] = None):
+    def reset(self, seed: int = None, adversaries: Optional[list] = None, mitigation_maturity=None):
         super().reset(seed=seed)
 
-        if adversaries:
-            self.adversaries = []
-            for adv_id in adversaries:
-                specific = [a for a in self.adversary_cache if _get_id(a, "id") == adv_id or _get_id(a, "adversary_id") == adv_id]
-                if specific:
-                    self.adversaries.append(
-                        ThreatActorSimulator(
-                            adversary_cache=specific,
-                            mitigation_cache=self.mitigations_cache,
-                            techniques_cache=self.technique_cache,
-                            resource_amount=self.adversary_budget,
-                        )
-                    )
-            self.num_adversary = len(self.adversaries)
-        else:
-            self.adversaries = [
-                ThreatActorSimulator(
-                    adversary_cache=self.adversary_cache,
-                    mitigation_cache=self.mitigations_cache,
-                    techniques_cache=self.technique_cache,
-                    resource_amount=self.adversary_budget,
-                )
-                for _ in range(self.num_adversary)
-            ]
+        self.adversaries = [
+            build_adversary_simulator(
+                adversary=adv,
+                world=self.world,
+                resource_amount=self.adversary_budget,
+                vomm=self.vomm,
+                selection_mode=SimulatorMode.TRAINING,
+            )
+            for adv in adversaries
+        ]
 
         self.number_steps = 0
 
@@ -285,17 +229,16 @@ class Environment(gym.Env):
                 except Exception:
                     adv.techniques_used_this_episode = set()
 
-        # Choose an org maturity profile
-        org_profile = random.choice(self.org_data).get("maturity", {})
+        if mitigation_maturity is not None:
+            self.mitigation_maturity = tuple(float(x) for x in mitigation_maturity)
+        elif hasattr(self.world, "mitigation_maturity"):
+            self.mitigation_maturity = tuple(
+                float(self.world.mitigation_maturity.get(mid, 0.5))
+                for mid in self.world.mitigation_ids
+            )
+        else:
+            self.mitigation_maturity = tuple([0.5] * self.mitigation_count)
 
-        maturity_list: List[float] = []
-        for mid in self.mitigation_ids:
-            val = org_profile.get(mid, None)
-            if val is None:
-                val = 0.5  # stable fallback for open science
-            maturity_list.append(float(val))
-
-        self.mitigation_maturity = tuple(maturity_list)
         return self._get_obs()
 
     def step(self, action):
@@ -325,9 +268,8 @@ class Environment(gym.Env):
         done = win or self._check_loss()
 
         reward_dict = self._get_reward(last_mitigations, win) if last_mitigations else {}
-        reward = float(sum(reward_dict.values())) if reward_dict else 0.0
 
-        return self._get_obs(), reward, done, win
+        return self._get_obs(), reward_dict, done, win
 
     # -------------------------
     # Win/Loss + reward shaping
@@ -363,27 +305,20 @@ class Environment(gym.Env):
         return reward_by_mitigation
 
     def _get_number_techniques_mitigated_single(self, mit_idx: int) -> int:
-        """Simple: count all techniques covered by this mitigation (within this env technique set)."""
-        return len(self.mit_index_to_techniques[mit_idx])
+        return len(self.world.mitigation_to_technique_idxs[mit_idx])
 
     def _get_number_techniques_mitigated_advanced_single(self, mit_idx: int) -> float:
-        """
-        Advanced (open-science minimum): weight techniques that are *active this episode* higher.
+        covered = self.world.mitigation_to_technique_idxs[mit_idx]
 
-        Original code tries to compute mitigation effectiveness using ORM tables.
-        In open science we avoid that and still preserve the key idea:
-        - active techniques matter more than inactive techniques.
-        """
-        covered = self.mit_index_to_techniques[mit_idx]
-
-        active: set = set()
+        active: set[int] = set()
         for adv in self.adversaries:
             active.update(getattr(adv, "techniques_used_this_episode", set()) or set())
 
         score = 0.0
-        for tid in covered:
-            if tid in active:
+        for tech_idx in covered:
+            if int(tech_idx) in active:
                 score += 5.0
             else:
                 score += 1.0
+
         return score

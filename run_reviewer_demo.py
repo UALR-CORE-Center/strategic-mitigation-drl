@@ -24,7 +24,7 @@ def main():
     manifest.append(run_step_03())
 
     print("\n[4/7] Running short DQN training smoke test...")
-    manifest.append(run_step_04(episodes=100))
+    manifest.append(run_step_04())
 
     print("\n[5/7] Reconstructing attack paths with pretrained VOMM and pretrained DQN...")
     manifest.append(run_step_05())

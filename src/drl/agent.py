@@ -1,3 +1,4 @@
+# src/core/agent.py
 from __future__ import annotations
 
 from collections import deque
@@ -5,6 +6,7 @@ import datetime
 import os
 import random
 from typing import Any, Optional, Sequence, Tuple
+from pathlib import Path
 
 import numpy as np
 import tensorflow
@@ -17,14 +19,16 @@ from keras.src.optimizers import Adam
 from keras.losses import Huber
 from scipy.optimize import milp, LinearConstraint, Bounds
 
-from src.core.utils import COST_COMPLEXITY_TO_PERCENT
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 class Agent:
     def __init__(
         self,
         env,
-        backup_name: str,
+        world,
+        backup_name: str | None,
         resource_amount: int = 100,
         num_processes: int = 1,
         load_path: str | None = None,
@@ -36,7 +40,7 @@ class Agent:
         warm_up_size: int = 500,
         decay_steps: int = 2_000,
         action_selection: str = "greedy",
-        log_dir: str = "persistent/logs/fit",
+        log_dir: str = "results/dqn_training_logs",
     ):
         self.env = env
         self.weight_backup = f"persistent/{backup_name}"
@@ -62,8 +66,9 @@ class Agent:
         self.mitigations_cache = list(mitigations_cache) if mitigations_cache is not None else []
         self.techniques_cache = list(techniques_cache) if techniques_cache is not None else []
 
-        self.mitigations_count = len(self.mitigations_cache)
-        self.techniques_count = len(self.techniques_cache)
+        self.cda_world = world
+        self.mitigations_count = len(world.mitigation_ids)
+        self.techniques_count = len(world.technique_ids)
 
         if load_path:
             self.brain = keras.models.load_model(load_path)
@@ -73,7 +78,10 @@ class Agent:
         self.max_resource = resource_amount
         self.current_free_resources = self.max_resource
 
-        self.log_dir = os.path.join(log_dir, datetime.datetime.now().strftime("%Y%m%d-%H%M%S"))
+        timestamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+
+        self.log_dir = REPO_ROOT / log_dir / timestamp
+        self.log_dir.mkdir(parents=True, exist_ok=True)
         self.epochs = 0
 
         self.defense_scaling_anchors = self._create_budget_multipliers()
@@ -225,8 +233,8 @@ class Agent:
             )
         return x
 
-    def get_cost_from_maturity(self, mitigation: Any, maturity: float) -> float:
-        base_percentage = COST_COMPLEXITY_TO_PERCENT[mitigation["cost"]][mitigation["complexity"]]
+    def get_cost_from_maturity(self, mitigation_idx: int, maturity: float) -> float:
+        base_percentage = self.cda_world.mitigation_base_cost_percent[mitigation_idx]
         mult = self._get_budget_multiplier(maturity)
         return (base_percentage * 100.0) * mult
 
@@ -239,7 +247,7 @@ class Agent:
         for idx in sorted_q:
             mitigation_choice = int(np.unravel_index(idx, self.mitigations_count)[0])
             maturity = float(env.mitigation_maturity[mitigation_choice])
-            cost = self.get_cost_from_maturity(self.mitigations_cache[mitigation_choice], maturity)
+            cost = self.get_cost_from_maturity(mitigation_choice, maturity)
 
             if cost + total_cost <= self.max_resource:
                 total_cost += cost
@@ -252,13 +260,10 @@ class Agent:
     def _knapsack_action_selection(self, q_values: np.ndarray, env) -> Tuple[list, float]:
         n = len(q_values)
 
-        costs = np.array(
-            [
-                self.get_cost_from_maturity(self.mitigations_cache[i], float(env.mitigation_maturity[i]))
-                for i in range(n)
-            ],
-            dtype=float,
-        )
+        costs = np.array([
+            self.get_cost_from_maturity(i, float(env.mitigation_maturity[i]))
+            for i in range(n)
+        ])
 
         c = -q_values
         A_ub = costs.reshape(1, -1)
@@ -287,7 +292,7 @@ class Agent:
 
         for idx in indices:
             maturity = float(env.mitigation_maturity[idx])
-            cost = self.get_cost_from_maturity(self.mitigations_cache[idx], maturity)
+            cost = self.get_cost_from_maturity(idx, maturity)
             if cost + total_cost <= self.max_resource:
                 total_cost += cost
                 action[idx] = 1
@@ -295,19 +300,13 @@ class Agent:
         return action, total_cost
 
     def _create_budget_multipliers(self):
-        anchors = [
-            (0.1, 1.0 / COST_COMPLEXITY_TO_PERCENT["MEDIUM"]["LOW"]),
-            (0.2, 1.0 / COST_COMPLEXITY_TO_PERCENT["MEDIUM"]["MEDIUM"]),
-            (0.3, 1.0 / COST_COMPLEXITY_TO_PERCENT["MEDIUM"]["HIGH"]),
-            (0.4, 1.0 / COST_COMPLEXITY_TO_PERCENT["MEDIUM"]["HIGH"]),
-            (0.5, 1.0 / COST_COMPLEXITY_TO_PERCENT["MEDIUM"]["VERY_HIGH"]),
-            (0.6, 1.0 / COST_COMPLEXITY_TO_PERCENT["HIGH"]["MEDIUM"]),
-            (0.7, 1.0 / COST_COMPLEXITY_TO_PERCENT["HIGH"]["HIGH"]),
-            (0.8, 1.0 / COST_COMPLEXITY_TO_PERCENT["HIGH"]["VERY_HIGH"]),
-            (0.9, 1.0 / COST_COMPLEXITY_TO_PERCENT["VERY_HIGH"]["HIGH"]),
-            (1.00, 1.0 / COST_COMPLEXITY_TO_PERCENT["VERY_HIGH"]["VERY_HIGH"]),
+        return [
+            (0.0, 2.0),
+            (0.25, 1.5),
+            (0.5, 1.0),
+            (0.75, 0.75),
+            (1.0, 0.5),
         ]
-        return sorted(anchors, key=lambda a: a[0])
 
     def _get_budget_multiplier(self, maturity: float) -> float:
         if maturity <= self.defense_scaling_anchors[0][0]:
