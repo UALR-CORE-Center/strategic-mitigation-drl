@@ -1,73 +1,112 @@
 # Strategic Mitigation Planning with Deep Reinforcement Learning
 
-This repository contains the research artifacts for the paper:
+This repository contains the open-science artifacts for the paper:
 
 **“Strategic Mitigation Planning for Cyber Defense through Deep Reinforcement Learning and Attack-Path Modeling”**
 
-The artifacts provided here are intended to support evaluation of the paper’s scientific contributions, including the environment formulation, adversary modeling, learning approach, and empirical results.
+It provides a self-contained, reproducible research pipeline for evaluating strategic cyber-defense mitigation planning under budget constraints.
 
 ## Overview
-This repository provides a research reference implementation of the methods described in the paper. It is designed to support inspection, replay of representative results, and optional experimentation. The repository does not contain production deployment code or proprietary system components.
+This repository implements an end-to-end mitigation planning pipeline:
 
-## Contents
+```text
+Synthetic Organizations -> Mitigation Maturity -> Adversary Model (VOMM)
+-> DQN Policy -> Attack Path Reconstruction -> Mitigation Plan Optimization
+```
 
-The repository includes:
+The code is designed for reproducibility, transparency and reviewability. This is a research reference implementation, and not a production system.
 
-- A simulation environment for strategic cyber-defense mitigation planning
-- A synthetic data generator for organizational NIST CSF maturity profiles
-- A Variable-Order Markov Model (VOMM) for adversary technique sequencing
-- A Deep Q-Network (DQN) agent for mitigation selection
-- Attack-path reconstruction and beam-search analysis code
-- Pretrained model checkpoints and cached evaluation outputs
-- Configuration files and scripts to reproduce reported figures
+## What Reviewers Should Do First
 
-All components are implemented as standalone Python modules and do not depend on external services or proprietary frameworks.
+### 1. Install dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 2. Run the full demo pipeline
+```bash
+python run_reviewer_demo.py
+```
+
+### 3. Inspect outputs
+All outputs are written to:
+
+```text
+results/
+```
+
+Key artifacts:
+
+* `attack_paths_demo.json` — reconstructed adversary attack paths
+* `mitigation_plan_demo.json` — optimized mitigation plan
+* `reviewer_demo_manifest.json` — summary of generated artifacts
+* `figures/` — paper figures
 
 ## Repository Structure
 
-- `environment/` — Defender state, cost and budget model, transitions, and reward formulation
-- `adversary/` — Attack-flow parsing and VOMM-based adversary sequencing
-- `synthetic_data/` — Ordered-logit generator for CSF maturity profiles
-- `agent/` — DQN agent and policy logic
-- `analysis/` — Attack-path reconstruction and interpretability tools
-- `experiments/` — Training, evaluation, and figure reproduction scripts
-- `configs/` — Experiment and hyperparameter configurations
-- `pretrained/` — Pretrained DQN checkpoints and training metadata
-- `data/` — Sample serialized defender and adversary profiles
-- `results/` — Cached evaluation metrics, attack paths, and mitigation plans
-- `scripts/` — Helper scripts for setup and execution
+```text
+strategic-mitigation-drl/
+├── data/                      # Small, static demo datasets
+├── pretrained/                # Pretrained VOMM + DQN models
+├── results/                   # Generated outputs (ignored by git)
+│   ├── figures/
+│   ├── models/
+│   ├── synthetic_org_tiers/
+│   └── ...
+├── scripts/                   # Step-by-step demo pipeline
+│   ├── demo_01_generate_synthetic_orgs.py
+│   ├── demo_02_translate_csf_to_mitigation.py
+│   ├── demo_03_train_vomm.py
+│   ├── demo_04_train_dqn_smoke.py
+│   ├── demo_05_reconstruct_attack_paths.py
+│   ├── demo_06_optimize_mitigation_plan.py
+│   └── demo_07_generate_paper_figures.py
+├── src/
+│   ├── core/                  # Environment, Agent, training logic
+│   ├── adversary/             # VOMM + adversary simulation
+│   ├── analysis/              # Reconstruction + optimization
+│   └── services/              # CDA orchestration
+├── run_reviewer_demo.py       # One-command pipeline
+├── README.md
+└── requirements.txt
+```
 
-## Notes on Computational Cost
+## Pipeline Description
+1. Synthetic Organizations - Generates structured NIST CSF maturity profiles.
+2. Translation - Maps CSF practices to mitigation maturity levels.
+3. Adversary Modeling (VOMM) - Learns attack sequence likelihoods from ATT&CK flow data.
+4. DQN Training (Smoke Demo) - Trains a small Deep Q-Network for mitigation selection; full-scale training is not required for review.
+5. Attack Path Reconstruction - Uses beam search, VOMM, and DQN to generate likely attack paths under defense.
+6. Mitigation Plan Optimization - Solves a budget-constrained 0/1 knapsack problem to select optimal mitigations.
+7. Figure Generation - Produces plots used in the paper.
 
-Training the deep reinforcement learning agent is computationally expensive and is **not required** for artifact evaluation.
+## Key Contributions Demonstrated
+* Constrained MDP formulation for cyber defense planning
+* Integration of threat intelligence (VOMM) with RL policy
+* Beam-search reconstruction of attack-defense interactions
+* Budget-aware mitigation optimization
+* End-to-end explainability of decisions
 
-To support practical review, this repository includes:
-- Pretrained DQN model checkpoints
-- Serialized adversary and defender profiles
-- Cached evaluation outputs and attack-path reconstructions
+## Computational Cost
+Full DRL training requires several days of training on high-end computing equipment and is therefore not required.
 
-These artifacts allow reviewers to replay representative experiments and validate results without retraining. Training scripts and configurations are included for completeness and optional experimentation.
+This repo includes:
+* Pretrained DQN model (`pretrained/`)
+* Pretrained VOMM model
+* Seed input data for organizations and adversaries
+* Cached intermediate outputs
 
-### Reviewer Demo Quick Start
-Reviewer quick start
+The reviewer demo runs in seconds on a standard laptop.
 
-1. Install dependencies:
-   ```
-   pip install -r requirements.txt
-   ```
+## Reproducibility Notes
+* All randomness is seeded where applicable
+* No external APIs or services are required
+* All required data is included in `data/` and `pretrained/`
+* Outputs are deterministic for the demo pipeline
 
-2. Run the end-to-end reviewer demo:
-   ```
-   python run_reviewer_demo.py
-   ```
+## Notes on `results/`
+The `results/` directory contains generated artifacts and is not tracked by git. Contents include TensorBoard logs, intermediate JSON outputs, and figures
 
-This generates:
-- synthetic organization samples
-- CSF-to-mitigation translation outputs
-- demo VOMM model
-- short DQN smoke-training artifact
-- reconstructed attack paths
-- optimized mitigation plan
-- paper figures
+## License
 
-Outputs are written under results/.
+See `LICENSE` file.

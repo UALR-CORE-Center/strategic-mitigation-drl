@@ -12,7 +12,7 @@ def run(
     outputs = []
 
     if generate_ablation:
-        from scripts.ablation_figure_creator import plot_ablation_results
+        from src.figures.ablation_figure_creator import plot_ablation_results
 
         input_csv = REPO_ROOT / "data" / "combined_ablation_results.csv"
         output_png = REPO_ROOT / "results" / "figures" / "ablation_study_results.png"
